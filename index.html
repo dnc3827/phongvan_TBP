@@ -65,6 +65,24 @@
             margin-bottom: 20px;
         }
 
+        .hero .title-orange { 
+            color: #f97316; /* Màu cam san hô */ 
+            font-size: 42px; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            margin-bottom: 5px; 
+        }
+        .hero .company-name {
+            color: #047857; 
+            font-size: 42px; 
+            font-weight: 800;
+            text-decoration: underline; 
+            text-decoration-color: #f97316; /* Gạch chân cam */
+            text-decoration-thickness: 4px; 
+            text-underline-offset: 8px;
+            margin-bottom: 25px;
+        }
+
         .step-badge {
             display: inline-flex;
             align-items: center;
@@ -614,6 +632,161 @@
                 height: 65px;
             }
         }
+
+        .zalo-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #0068ff;
+            color: #ffffff !important;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 104, 255, 0.2);
+            font-family: Arial, sans-serif;
+        }
+        .zalo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 104, 255, 0.35);
+        }
+        .zalo-btn img {
+            width: 18px;
+            height: 18px;
+            margin-right: 6px;
+            filter: brightness(0) invert(1); /* Làm icon thành màu trắng nếu cần */
+        }
+
+        /* Icon Zalo góc phải (Ẩn mặc định) */
+        .zalo-hover-icon {
+            position: absolute; top: 15px; right: 15px;
+            width: 40px; height: 40px;
+            background-color: #0068ff; color: #fff;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; opacity: 0; transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 104, 255, 0.3);
+            font-size: 12px; font-weight: bold; z-index: 10;
+        }
+        /* Hover vào thẻ profile thì hiện icon Zalo */
+        .profile-card:hover .zalo-hover-icon { opacity: 1; }
+        .zalo-hover-icon:hover { transform: scale(1.1); }
+
+        /* Quan trọng: Phải có relative để icon Zalo bám theo khung thẻ */
+.mentor-card {
+    position: relative;
+    overflow: hidden; /* Để icon không bị tràn ra ngoài nếu bạn muốn */
+}
+
+/* Style cho icon Zalo */
+.zalo-hover-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    background-color: #0068ff; /* Màu xanh Zalo */
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    opacity: 0; /* Mặc định ẩn đi */
+    transition: all 0.3s ease;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 104, 255, 0.4);
+}
+
+/* Hiện icon khi di chuột vào mentor-card */
+.mentor-card:hover .zalo-hover-icon {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Style cơ bản cho Modal (Cửa sổ hiện QR) */
+.modal {
+    display: none; /* Mặc định ẩn */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 350px;
+    width: 90%;
+}
+.modal-content img {
+    width: 100%;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+.close-btn {
+    background: #eee;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Đường kẻ đứt giống trong ảnh */
+.dotted-divider {
+    border: none;
+    border-top: 1px dashed #10b981; /* Màu xanh lá nhạt */
+    margin: 20px 0;
+}
+
+/* Nhóm chứa 3 nút */
+.social-buttons-group {
+    display: flex;
+    gap: 12px; /* Khoảng cách giữa các nút */
+    flex-wrap: wrap; /* Cho phép rớt dòng nếu màn hình điện thoại nhỏ */
+}
+
+/* Định dạng chung cho cả 3 nút */
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 8px; /* Bo góc nhẹ */
+    color: #ffffff !important; /* Chữ màu trắng */
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none; /* Bỏ gạch chân của thẻ link */
+    transition: all 0.3s ease;
+    gap: 8px; /* Khoảng cách giữa icon và chữ */
+}
+
+/* Hiệu ứng khi di chuột vào (sáng lên một chút hoặc mờ đi) */
+.social-btn:hover {
+    opacity: 0.85;
+    transform: translateY(-2px); /* Nảy lên một xíu cho sinh động */
+}
+
+/* Màu sắc đặc trưng cho từng nền tảng */
+.btn-facebook {
+    background-color: #1877F2; /* Màu xanh Facebook */
+}
+
+.btn-tiktok {
+    background-color: #000000; /* Màu đen TikTok */
+}
+
+.btn-instagram {
+    background-color: #E1306C; /* Màu hồng đỏ Instagram */
+}
     </style>
 </head>
 <body>
@@ -627,9 +800,9 @@
         <div class="container">
             <div class="step-badge"><i class="fa-solid fa-hand-peace"></i> HI GEN Z, CHÀO BẠN MỚI!</div>
             <h1>
-                TRẠM TÌM KIẾM ĐỒNG ĐỘI
-                <span class="company-prefix">CÙNG CÔNG TY TNHH MTV</span>
-                <span class="company-name">TRƯƠNG BẢO PHÁT</span>
+                <h2 class="title-orange">TRẠM TÌM KIẾM ĐỒNG ĐỘI</h2>
+                <div class="title-dark">CÙNG CÔNG TY TNHH MTV</div>
+                <div class="company-name">TRƯƠNG BẢO PHÁT</div>
             </h1>
             <p>Ở đây không có "sếp và nhân viên", chỉ có những người trẻ đam mê Marketing & Sales hệ thực chiến. Cùng nhau chạy số, quậy tung ý tưởng và tích lũy kinh nghiệm thật!</p>
             <div class="shifts">
@@ -655,11 +828,19 @@
                     <h3 class="unified-card-title"><i class="fa-solid fa-search"></i> Trạm Đánh Giá Truyền Thông</h3>
                     <div class="unified-card-content">
                         <p><i>"Em hãy chỉ ra một điểm em thấy ấn tượng nhất và một điểm em nghĩ có thể làm tốt hơn trên các kênh truyền thông hiện tại của công ty chị?"</i></p>
-                        <hr style="border: 0; border-top: 1px dashed #10b981; margin: 15px 0;">
-                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                            <button style="background: #1877f2; color: white; border: none; padding: 8px 15px; border-radius: 8px; font-weight: bold;"><i class="fa-brands fa-facebook-f"></i> Fanpage</button>
-                            <button style="background: #000; color: white; border: none; padding: 8px 15px; border-radius: 8px; font-weight: bold;"><i class="fa-brands fa-tiktok"></i> TikTok</button>
-                            <button style="background: #e1306c; color: white; border: none; padding: 8px 15px; border-radius: 8px; font-weight: bold;"><i class="fa-brands fa-instagram"></i> Instagram</button>
+                        <hr class="dotted-divider">
+                        <div class="social-buttons-group">
+                            <a href="https://www.facebook.com/profile.php?id=61587797300953&mibextid=wwXIfr&rdid=qDq0uH3YV7tLd1dA&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1B2uJebZMo%2F%3Fmibextid%3DwwXIfr#" target="_blank" class="social-btn btn-facebook">
+                                <i class="fa-brands fa-facebook-f"></i> Fanpage
+                            </a>
+                            
+                            <a href="#" target="_blank" class="social-btn btn-tiktok">
+                                <i class="fa-brands fa-tiktok"></i> TikTok
+                            </a>
+                            
+                            <a href="#" target="_blank" class="social-btn btn-instagram">
+                                <i class="fa-brands fa-instagram"></i> Instagram
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -709,6 +890,11 @@
                     <div class="mentor-info">
                         <h3>Nguyễn Thị Thu Phương</h3>
                         <span class="mentor-role"><i class="fa-solid fa-user-tie"></i> Giám Đốc</span>
+                        
+                    </div>
+
+                    <div class="zalo-hover-icon" onclick="openModal('Sếp Phương', 'assets/images/qrgiamdoc.jpg')" title="Quét QR Zalo">
+                        Zalo
                     </div>
                 </div>
 
@@ -719,6 +905,11 @@
                     <div class="mentor-info">
                         <h3>Nguyễn Tiến Toàn</h3>
                         <span class="mentor-role"><i class="fa-solid fa-fire"></i> Mentor Thực Chiến</span>
+                        
+                    </div>
+
+                    <div class="zalo-hover-icon" onclick="openModal('Mentor Toàn', 'assets/images/qr_mentor.png')" title="Quét QR Zalo">
+                        Zalo
                     </div>
                 </div>
             </div>
@@ -754,6 +945,12 @@
                 <h3 class="accordion-title"><i class="fa-solid fa-book-sparkles"></i> "Phao Cứu Sinh" Cho Tấm Chiếu Mới</h3>
                 <p style="color: var(--text-muted); margin-bottom: 25px;">Đừng lo nếu chưa biết gì, đây là kịch bản tư vấn thần thánh bạn chỉ cần nắm thuộc lòng là bao tự tin chiến đấu!</p>
                 
+                <div class="poster-container" style="text-align: center; margin-bottom: 25px; padding: 0 10px;">
+                    <img src="assets/images/quytrinh.jpg" 
+                        alt="Quy trình đặt hàng tại Aothunxuxu" 
+                        style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid #e5e7eb;">
+                </div>
+
                 <div class="accordion">
                     <div class="accordion-item">
                         <div class="accordion-header">I. Nhu Cầu & Thời Gian <i class="fa-solid fa-chevron-down"></i></div>
@@ -954,8 +1151,38 @@
             startInterval();
         }
 
+        function openModal(name, qrPath) {
+            // 1. Gán tên vào tiêu đề modal
+            document.getElementById('modalTitle').innerText = "Zalo QR - " + name;
+            // 2. Gán đường dẫn ảnh QR vào thẻ img
+            document.getElementById('modalQrImg').src = qrPath;
+            // 3. Hiển thị modal
+            document.getElementById('qrModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            // Ẩn modal
+            document.getElementById('qrModal').style.display = 'none';
+        }
+
+        // Đóng modal khi click ra ngoài vùng trắng
+        window.onclick = function(event) {
+            const modal = document.getElementById('qrModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
         // Bắt đầu chạy slider tự động
         startInterval();
     </script>
 </body>
+<div id="qrModal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle">Zalo QR Code</h3>
+        <img id="modalQrImg" src="" alt="Mã QR Zalo">
+        <br>
+        <button class="close-btn" onclick="closeModal()">Đóng lại</button>
+    </div>
+</div>
 </html>
