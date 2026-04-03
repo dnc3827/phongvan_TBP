@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trạm Tìm Đồng Đội | Trương Bảo Phát</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === BIẾN MÀU SẮC === */
+        :root {
+            --primary: #059669; 
+            --primary-light: #d1fae5; 
+            --accent: #fbbf24; 
+            --text-main: #334155; 
+            --text-muted: #64748b;
+            --bg-page: #f8fafc; 
+            --bg-card: #ffffff;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 40px -10px rgba(5, 150, 105, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Be Vietnam Pro', sans-serif; 
+            -webkit-font-smoothing: antialiased; 
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.7;
+            scroll-behavior: smooth; 
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 950px; 
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-section {
+            padding: 70px 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* === BƯỚC 1: HERO SECTION === */
+        .hero {
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+            text-align: center;
+            padding: 80px 20px;
+            border-radius: 0 0 40px 40px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 20px;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.1);
+        }
+
+        .badge-interview { color: #ea580c; }
+        .badge-after { color: #2563eb; }
+        .badge-outcome { color: #8b5cf6; }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800; 
+            margin-bottom: 20px;
+            line-height: 1.4;
+            color: #064e3b; 
+        }
+
+        .hero h1 .company-prefix {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: block;
+            margin-top: 10px;
+            margin-bottom: -5px;
+        }
+
+        .hero h1 .company-name { 
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            font-size: 3.2rem;
+        }
+        
+        .hero h1 .company-name::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            width: 100%;
+            height: 14px;
+            background-color: var(--accent);
+            opacity: 0.4;
+            z-index: -1;
+            border-radius: 10px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted); 
+            margin-bottom: 35px;
+            font-weight: 500;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .shifts {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-card);
+            padding: 12px 28px;
+            border-radius: 50px;
+            margin-bottom: 35px;
+            font-weight: 600;
+            color: var(--text-main);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            border: 1px dashed #cbd5e1;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--primary);
+            color: white;
+            padding: 18px 45px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(5, 150, 105, 0.25);
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 25px rgba(5, 150, 105, 0.35);
+            background-color: #047857;
+        }
+
+        /* === TIÊU ĐỀ CHUNG === */
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* === BƯỚC 2: TRONG PHỎNG VẤN === */
+        .unified-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .unified-card {
+            background: var(--bg-card); 
+            padding: 35px;
+            border-radius: var(--radius-lg); 
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #f1f5f9;
+        }
+
+        .unified-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+
+        .unified-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+
+        .unified-card-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.3rem;
+            color: var(--text-main);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .unified-card-title i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 1.2rem;
+        }
+
+        .unified-card-content p {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .unified-card-note {
+            display: inline-block;
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin-top: 10px;
+            font-weight: 600;
+            background: #f0fdf4;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .secret-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff7ed;
+            color: #ea580c;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* === BƯỚC 3: NHIỆM VỤ & BÍ KÍP === */
+        .jd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .jd-card {
+            background: var(--bg-card);
+            padding: 35px 25px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s ease;
+            border: 1px solid #f1f5f9;
+        }
+
+        .jd-card:hover { transform: translateY(-5px); }
+
+        .jd-card-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transform: rotate(-5deg);
+            transition: transform 0.3s;
+        }
+
+        .jd-card:hover .jd-card-icon { transform: rotate(0deg) scale(1.1); }
+
+        .jd-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .jd-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Accordion */
+        .accordion-section {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .accordion-title {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+        }
+
+        .accordion-title i { color: var(--accent); }
+
+        .accordion-item {
+            border: 1px solid #e2e8f0;
+            margin-bottom: 15px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: #ffffff;
+            padding: 20px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+            color: var(--text-main);
+        }
+
+        .accordion-header:hover { background: #f8fafc; }
+
+        .accordion-content {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease;
+            background: #f8fafc;
+            color: var(--text-muted);
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 20px 25px;
+            max-height: 600px;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+        
+        .accordion-content ul { padding-left: 20px; }
+        .accordion-content li { margin-bottom: 8px; font-size: 0.95rem; }
+
+        /* === BƯỚC 4: KẾT QUẢ ĐẠT ĐƯỢC === */
+        .outcome-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .outcome-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .outcome-item {
+            background: var(--bg-card);
+            padding: 25px 30px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .outcome-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .outcome-icon {
+            font-size: 1.6rem;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        .outcome-text h4 {
+            font-size: 1.15rem;
+            color: #1e293b;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .outcome-text p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* === BƯỚC 5: GALLERY SLIDER === */
+        .slider-container {
+            position: relative;
+            max-width: 850px;
+            margin: 0 auto 30px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            aspect-ratio: 16/9; /* Giữ tỷ lệ khung hình chuẩn cho ảnh ngang */
+            background-color: #e2e8f0;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+            height: 100%;
+        }
+
+        .slider-slide {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        .slider-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--text-main);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .slider-btn.prev { left: 15px; }
+        .slider-btn.next { right: 15px; }
+
+        .cta-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .mentor-section {
+            background-color: #f8fafc;
+            padding: 60px 0;
+        }
+        .mentor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .mentor-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        .mentor-card:hover {
+            transform: translateY(-5px);
+            border-color: #10b981;
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.15);
+        }
+        .mentor-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #d1fae5;
+            background-color: #f1f5f9; /* Màu nền chờ nếu chưa có ảnh */
+        }
+        .mentor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .mentor-info h3 {
+            font-size: 20px;
+            color: #111827;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .mentor-role {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #059669;
+            background: #d1fae5;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+        .mentor-quote {
+            font-size: 15px;
+            color: #4b5563;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Responsive cho điện thoại: Chuyển thành 1 cột */
+        @media (max-width: 768px) {
+            .mentor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .top-navbar {
+            position: absolute; /* Đặt logo nổi lên trên cùng, không làm lệch các bố cục ở dưới */
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px 5%; /* Căn lề trái phải 5% cho thoáng */
+            display: flex;
+            align-items: center;
+            z-index: 1000; /* Đảm bảo logo luôn nằm trên các thành phần khác */
+            box-sizing: border-box;
+        }
+
+        .brand-logo {
+            display: block;
+            width: 85px; /* Kích thước vừa vặn, không quá lấn át nội dung */
+            height: 85px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Đổ bóng nhẹ cho logo nổi bật */
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .brand-logo:hover {
+            transform: scale(1.08); /* Hiệu ứng nảy lên một chút khi di chuột vào */
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Giữ nguyên tỷ lệ ảnh logo */
+            border-radius: 50%;
+        }
+
+        /* Responsive cho thiết bị di động (Mobile) */
+        @media (max-width: 768px) {
+            .top-navbar {
+                padding: 15px 20px;
+                /* Bạn có thể đổi justify-content: center; nếu muốn logo ra giữa trên mobile */
+                justify-content: flex-start; 
+            }
+            .brand-logo {
+                width: 65px;
+                height: 65px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="top-navbar">
+        <a href="#" class="brand-logo" title="Trang chủ">
+            <img src="assets/images/logoxuxu.jpg" alt="Logo xcu xcu .com">
+        </a>
+    </header>
+
+    <section class="hero step-section" style="animation-delay: 0s;">
+        <div class="container">
+            <div class="step-badge"><i class="fa-solid fa-hand-peace"></i> HI GEN Z, CHÀO BẠN MỚI!</div>
+            <h1>
+                TRẠM TÌM KIẾM ĐỒNG ĐỘI
+                <span class="company-prefix">CÙNG CÔNG TY TNHH MTV</span>
+                <span class="company-name">TRƯƠNG BẢO PHÁT</span>
+            </h1>
+            <p>Ở đây không có "sếp và nhân viên", chỉ có những người trẻ đam mê Marketing & Sales hệ thực chiến. Cùng nhau chạy số, quậy tung ý tưởng và tích lũy kinh nghiệm thật!</p>
+            <div class="shifts">
+                <i class="fa-regular fa-clock" style="color: var(--primary);"></i> Ca sáng: 8h30 - 12h00 | Ca chiều: 13h30 - 17h00 (T2 - T7)
+            </div>
+            <br>
+            <a href="https://docs.google.com/forms/d/1eve9DTkhaDZyZsMFErCP8s9-Z1WdUcpKSJpLcTVLX9U/edit" target="_blank" class="cta-btn">
+                Đăng Ký Gia Nhập Team Ngay <i class="fa-solid fa-paper-plane"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="step-section" style="animation-delay: 0.1s;">
+        <div class="container">
+            <div class="section-header">
+                <div class="step-badge badge-interview"><i class="fa-solid fa-mug-hot"></i> SPOIL PHỎNG VẤN</div>
+                <h2>Vòng Gặp Mặt "Bật Mode" Sáng Tạo</h2>
+                <p>Đừng quá căng thẳng! Tụi mình chỉ muốn xem góc nhìn và cách bạn giải quyết vấn đề thôi.</p>
+            </div>
+            
+            <div class="unified-grid">
+                <div class="unified-card">
+                    <h3 class="unified-card-title"><i class="fa-solid fa-search"></i> Trạm Đánh Giá Truyền Thông</h3>
+                    <div class="unified-card-content">
+                        <p><i>"Em hãy chỉ ra một điểm em thấy ấn tượng nhất và một điểm em nghĩ có thể làm tốt hơn trên các kênh truyền thông hiện tại của công ty chị?"</i></p>
+                        <hr style="border: 0; border-top: 1px dashed #10b981; margin: 15px 0;">
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button style="background: #1877f2; color: white; border: none; padding: 8px 15px; border-radius: 8px; font-weight: bold;"><i class="fa-brands fa-facebook-f"></i> Fanpage</button>
+                            <button style="background: #000; color: white; border: none; padding: 8px 15px; border-radius: 8px; font-weight: bold;"><i class="fa-brands fa-tiktok"></i> TikTok</button>
+                            <button style="background: #e1306c; color: white; border: none; padding: 8px 15px; border-radius: 8px; font-weight: bold;"><i class="fa-brands fa-instagram"></i> Instagram</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unified-card">
+                    <h3 class="unified-card-title"><i class="fa-solid fa-bag-shopping"></i> Thử Thách Chốt Đơn 150K</h3>
+                    <div class="unified-card-content">
+                        <p><i>"Nếu chị đưa cho em một chiếc túi Canvas trắng và yêu cầu em thiết kế/lên nội dung để bán nó với giá 150k cho sinh viên sống xanh, em sẽ chọn thông điệp gì và hình ảnh ra sao để khách 'nhìn là muốn chốt đơn' ngay?"</i></p>
+                        <p style="color: #059669; font-weight: bold; margin-top: 15px;">*Hãy chuẩn bị sẵn câu trả lời này trước khi đến phỏng vấn nhé!</p>
+                    </div>
+                </div>
+
+                <div class="unified-card">
+                    <h3 class="unified-card-title"><i class="fa-solid fa-triangle-exclamation"></i> Xử Lý Tình Huống Thực Chiến</h3>
+                    <div class="unified-card-content">
+                        <p><i>"Trong một dự án thực chiến, nếu đến sát ngày giao hàng mà mẫu in bị lỗi hoặc máy gặp sự cố, em sẽ chọn cách báo cáo ngay để chị xử lý, hay em sẽ tự tìm vài phương án dự phòng rồi mới gặp chị để thảo luận?"</i></p>
+                    </div>
+                </div>
+
+                <div class="unified-card">
+                    <div class="secret-badge" style="background: #ffedd5; color: #ea580c; padding: 5px 12px; border-radius: 20px; display: inline-block; font-size: 13px; font-weight: bold; margin-bottom: 15px;"><i class="fa-solid fa-users-viewfinder"></i> Thảo Luận Nhóm</div>
+                    <h3 class="unified-card-title"><i class="fa-regular fa-comments"></i> Thảo Luận Vòng 2: Brainstorm "Giải Cứu" Lô Hàng</h3>
+                    <div class="unified-card-content">
+                        <p><i>"Giả sử công ty đang có một lô 500 túi Canvas bị in sai sắc độ màu logo, không thể giao cho khách hàng doanh nghiệp. Nhóm em có 15 phút để cùng nhau lên một chiến dịch Marketing xả kho để thu hồi vốn mà không làm ảnh hưởng đến hình ảnh thương hiệu. Hãy phân công và trình bày kế hoạch!"</i></p>
+                    </div>
+                    <div class="unified-card-note" style="background: #fff7ed; color: #ea580c; padding: 12px; border-radius: 8px; margin-top: 15px; font-weight: 500;">
+                        <i class="fa-solid fa-users"></i> Dành cho các bạn sinh viên tự thảo luận với nhau để chốt phương án chung nhé!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mentor-section step-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="step-badge" style="background: #e0e7ff; color: #4338ca;"><i class="fa-solid fa-handshake-angle"></i> NGƯỜI DẪN ĐƯỜNG</div>
+                <h2>Bạn Sẽ "Thực Chiến" Cùng Ai?</h2>
+                <p>Làm quen trước với hai "sếp" cực kỳ tâm lý sẽ đồng hành cùng bạn trong suốt chặng đường sắp tới nhé!</p>
+            </div>
+            
+            <div class="mentor-grid">
+                <div class="mentor-card">
+                    <div class="mentor-image">
+                        <img src="assets/images/giamdoc2.png" alt="Giám đốc">
+                    </div>
+                    <div class="mentor-info">
+                        <h3>Nguyễn Thị Thu Phương</h3>
+                        <span class="mentor-role"><i class="fa-solid fa-user-tie"></i> Giám Đốc</span>
+                    </div>
+                </div>
+
+                <div class="mentor-card">
+                    <div class="mentor-image">
+                        <img src="assets/images/mentor.png" alt="Mentor">
+                    </div>
+                    <div class="mentor-info">
+                        <h3>Nguyễn Tiến Toàn</h3>
+                        <span class="mentor-role"><i class="fa-solid fa-fire"></i> Mentor Thực Chiến</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" style="animation-delay: 0.2s;">
+        <div class="container">
+            <div class="section-header">
+                <div class="step-badge badge-after"><i class="fa-solid fa-rocket"></i> CHÍNH THỨC GIA NHẬP...</div>
+                <h2>Vào Team Rồi Sẽ Làm Gì Ta?</h2>
+            </div>
+
+            <div class="jd-grid">
+                <div class="jd-card">
+                    <div class="jd-card-icon"><i class="fa-solid fa-store"></i></div>
+                    <h3>Trạm Cửa Hàng</h3>
+                    <p>Học cách "đọc vị" khách hàng khi tư vấn trực tiếp, setup không gian trưng bày sản phẩm chuẩn gu thẩm mỹ.</p>
+                </div>
+                <div class="jd-card">
+                    <div class="jd-card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3>Trạm Digital</h3>
+                    <p>Biến tấu con chữ, lên kịch bản quay tóp tóp, tư vấn và làm bạn với khách hàng qua màn hình chat.</p>
+                </div>
+                <div class="jd-card">
+                    <div class="jd-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Trạm Tracking</h3>
+                    <p>Tập kỹ năng quản lý tiến độ đơn hàng, xử lý những pha "quay xe" bất ngờ từ xưởng hoặc khách.</p>
+                </div>
+            </div>
+
+            <div class="accordion-section">
+                <h3 class="accordion-title"><i class="fa-solid fa-book-sparkles"></i> "Phao Cứu Sinh" Cho Tấm Chiếu Mới</h3>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">Đừng lo nếu chưa biết gì, đây là kịch bản tư vấn thần thánh bạn chỉ cần nắm thuộc lòng là bao tự tin chiến đấu!</p>
+                
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">I. Nhu Cầu & Thời Gian <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="accordion-content">
+                            <ul>
+                                <li>Anh/Chị đặt đồng phục cho bộ phận nào và số lượng dự kiến là bao nhiêu?</li>
+                                <li>Anh/Chị cần nhận hàng chính xác vào ngày nào để bên em kịp tiến độ?</li>
+                                <li>Môi trường làm việc của nhân viên là trong văn phòng hay ngoài trời (để chọn vải phù hợp)?</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">II. Thiết kế & Nhận diện <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="accordion-content">
+                            <ul>
+                                <li>Anh/Chị chọn kiểu dáng nào: Áo cổ tròn, cổ trụ (Polo) hay sơ mi?</li>
+                                <li>Anh/Chị đã có file logo gốc chưa hay cần bên em hỗ trợ thiết kế lại?</li>
+                                <li>Vị trí in/thêu logo ở đâu (ngực, lưng, tay áo) và kích thước thế nào?</li>
+                                <li>Anh/Chị ưu tiên phương án in lụa (tiết kiệm) hay thêu (sang trọng)?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">III. Chất liệu & Quy cách <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="accordion-content">
+                            <ul>
+                                <li>Anh/Chị cần loại vải phân khúc nào: Phổ thông, cao cấp hay vải xanh thân thiện môi trường?</li>
+                                <li>Anh/Chị chọn size theo bảng chuẩn hay cần mượn bộ áo mẫu để nhân viên mặc thử?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">IV. Báo giá & Ngân sách <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="accordion-content">
+                            <ul>
+                                <li>Ngân sách dự kiến của Anh/Chị cho mỗi bộ là bao nhiêu để em cân đối chất liệu tốt nhất trong tầm giá?</li>
+                                <li>Anh/Chị cần báo giá trọn gói (đã bao gồm in ấn, vận chuyển) hay báo giá tách rời từng hạng mục?</li>
+                                <li>Bên mình cần xuất hóa đơn VAT 8% hay 10% để em cộng vào bảng báo giá chính thức?</li>
+                                <li>Anh/Chị muốn nhận báo giá qua Zalo hay cần bản cứng có mộc đỏ gửi đến văn phòng?</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">V. Thủ tục & Giao nhận <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="accordion-content">
+                            <ul>
+                                <li>Sau khi chốt giá, Anh/Chị muốn thanh toán theo hình thức nào (chuyển khoản hay tiền mặt)?</li>
+                                <li>Địa chỉ chính xác: (Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố).</li>
+                                <li>Người nhận hàng: Họ và tên người trực tiếp nhận máy/kiểm hàng.</li>
+                                <li>Số điện thoại liên hệ: Số di động để tài xế gọi khi hàng đến nơi.</li>
+                                <li>Thời gian nhận hàng thuận tiện: (Ví dụ: Giờ hành chính từ thứ 2 đến thứ 6, hoặc thời gian cụ thể nào Anh/Chị ưu tiên).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" style="animation-delay: 0.3s; padding-bottom: 20px;">
+        <div class="container">
+            <div class="section-header">
+                <div class="step-badge badge-outcome"><i class="fa-solid fa-trophy"></i> THỰC TẬP XONG</div>
+                <h2>"Chiến Lợi Phẩm" Thu Hoạch Được</h2>
+                <p>Không chỉ là dấu mộc thực tập, đây là những hành trang thực tế bạn sẽ mang theo.</p>
+            </div>
+
+            <div class="outcome-grid">
+                <div class="outcome-item">
+                    <i class="fa-solid fa-check-circle outcome-icon"></i>
+                    <div class="outcome-text">
+                        <h4>Kinh Nghiệm Thực Chiến 100%</h4>
+                        <p>Được giao ngân sách thật, tư vấn khách thật, tự tay chốt những đơn hàng đầu tiên thay vì chỉ học lý thuyết.</p>
+                    </div>
+                </div>
+                <div class="outcome-item">
+                    <i class="fa-solid fa-bolt outcome-icon"></i>
+                    <div class="outcome-text">
+                        <h4>Kỹ Năng "Mềm Như Bún"</h4>
+                        <p>Nâng trình giao tiếp, biết cách xử lý từ chối "ngọt sớt" và làm việc nhóm cực kỳ ăn ý với các team liên quan.</p>
+                    </div>
+                </div>
+                <div class="outcome-item">
+                    <i class="fa-solid fa-briefcase outcome-icon"></i>
+                    <div class="outcome-text">
+                        <h4>Portfolio Xịn Xò Khoe CV</h4>
+                        <p>Sở hữu ngay những case study do chính bạn chạy, có số liệu rõ ràng để tự tin nộp CV vào mọi công ty sau này.</p>
+                    </div>
+                </div>
+                <div class="outcome-item">
+                    <i class="fa-solid fa-star outcome-icon"></i>
+                    <div class="outcome-text">
+                        <h4>Cơ Hội "Lên Mâm" Chính Thức</h4>
+                        <p>Nếu bạn thể hiện tốt và match với văn hóa công ty, vị trí nhân viên chính thức với đãi ngộ hấp dẫn luôn sẵn sàng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" style="animation-delay: 0.4s; padding-top: 20px;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nhìn Lại Những Khoảnh Khắc Của Sinh Viên Khóa Trước</h2>
+                <p>Học hết sức, chơi hết mình. Môi trường tại đây luôn sẵn sàng chào đón bạn!</p>
+            </div>
+
+            <div class="slider-container">
+                <div class="slider-wrapper" id="gallerySlider">
+                    <div class="slider-slide">
+                        <img src="assets/images/anh1.jpg" alt="Teamwork làm việc nhóm">
+                    </div>
+                    <div class="slider-slide">
+                        <img src="assets/images/anh2.jpg" alt="Training nội bộ">
+                    </div>
+                    <div class="slider-slide">
+                        <img src="assets/images/anh3.jpg" alt="Giao tiếp với khách hàng">
+                    </div>
+                    <div class="slider-slide">
+                        <img src="assets/images/anh4.jpg" alt="Thảo luận ý tưởng">
+                    </div>
+                    <div class="slider-slide">
+                        <img src="assets/images/anh5.jpg" alt="Hoạt động ngoại khóa">
+                    </div>
+                </div>
+                
+                <button class="slider-btn prev" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="slider-btn next" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            
+            <div class="cta-bottom">
+                <!-- <a href="https://docs.google.com/forms/d/1eve9DTkhaDZyZsMFErCP8s9-Z1WdUcpKSJpLcTVLX9U/edit" target="_blank" class="cta-btn" style="padding: 20px 60px; font-size: 1.2rem;">
+                    Nộp CV - Chốt Deal Thực Tập Ngay! <i class="fa-solid fa-paper-plane"></i>
+                </a> -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // --- XỬ LÝ ACCORDION (GIỮ NGUYÊN) ---
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                document.querySelectorAll('.accordion-item').forEach(child => {
+                    child.classList.remove('active');
+                });
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // --- XỬ LÝ HIỆU ỨNG SCROLL TỪ TỪ (GIỮ NGUYÊN) ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.style.animationPlayState = 'running';
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.step-section').forEach((section) => {
+            section.style.animationPlayState = 'paused';
+            observer.observe(section);
+        });
+
+        // --- XỬ LÝ SLIDER ẢNH (MỚI THÊM) ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slider-slide');
+        const totalSlides = slides.length;
+        const sliderWrapper = document.getElementById('gallerySlider');
+        let slideInterval;
+
+        function updateSlider() {
+            // Dịch chuyển khung chứa ảnh sang trái dựa theo index ảnh hiện tại
+            sliderWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        function moveSlide(direction) {
+            // Tính toán index ảnh tiếp theo (chạy vòng lặp tròn)
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            updateSlider();
+            resetInterval(); // Reset lại thời gian 2s nếu người dùng bấm nút tay
+        }
+
+        function startInterval() {
+            // Cài đặt tự động chuyển ảnh mỗi 2000ms (2 giây)
+            slideInterval = setInterval(() => {
+                moveSlide(1);
+            }, 2000);
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            startInterval();
+        }
+
+        // Bắt đầu chạy slider tự động
+        startInterval();
+    </script>
+</body>
+</html>
